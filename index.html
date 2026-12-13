@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ex Lover — Sky Blue Neumorphism</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #e6f0fa;
+            --bg-gradient: linear-gradient(145deg, #e0eefc 0%, #edf5fd 55%, #dbeafe 100%);
+            --card-bg: #e6f0fa;
+            --shadow-dark: #c2d2e3;
+            --shadow-light: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --accent-start: #38bdf8;
+            --accent-end: #2563eb;
+            --accent-solid: #2563eb;
+            --warning-color: #e11d48;
+            --divider-color: #93c5fd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', 'Tinos', 'Thisar Shwe Si', 'Noto Serif Myanmar', 'Padauk', sans-serif;
+            letter-spacing: 0px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: var(--bg-gradient);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-heart {
+            position: fixed;
+            color: rgba(56, 189, 248, 0.35);
+            font-size: 20px;
+            animation: floatUp 7s linear infinite;
+            bottom: -30px;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+            15% { opacity: 0.9; }
+            100% { transform: translateY(-108vh) rotate(360deg) scale(1.1); opacity: 0; }
+        }
+
+        .card-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            box-shadow: 14px 14px 28px var(--shadow-dark), -14px -14px 28px var(--shadow-light);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            padding: 32px 26px;
+            text-align: center;
+            z-index: 10;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #questionText {
+            color: var(--text-main);
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.5;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        /* Frameless GIF */
+        .gif-container {
+            width: 180px;
+            height: 180px;
+            margin: 16px auto 8px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            object-fit: contain;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        /* Warning text below GIF (frameless) */
+        .warning-text {
+            min-height: 26px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--warning-color);
+            margin-bottom: 16px;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .btn-group {
+            position: relative;
+            min-height: 82px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+            font-size: 16px;
+            min-height: 46px;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+            color: #ffffff;
+            box-shadow: 6px 6px 14px rgba(37, 99, 235, 0.28), -4px -4px 12px rgba(255, 255, 255, 0.85);
+        }
+
+        .primary-btn:hover {
+            box-shadow: 8px 8px 18px rgba(37, 99, 235, 0.36), -4px -4px 12px rgba(255, 255, 255, 0.95);
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .secondary-btn {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .secondary-btn:hover {
+            color: var(--text-main);
+        }
+
+        .fullscreen-active {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 9999 !important;
+            border-radius: 0 !important;
+            font-size: 32px !important;
+            transform: none !important;
+        }
+
+        #captureArea {
+            background: var(--card-bg);
+            padding: 18px 16px;
+            border-radius: 22px;
+            box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+        }
+
+        .success-title {
+            color: var(--accent-solid);
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        .result-item {
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 10px 0;
+            border-bottom: 1px dashed var(--divider-color);
+            padding-bottom: 8px;
+            text-align: left;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 2px;
+        }
+
+        .result-answer {
+            color: var(--accent-solid);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .saved-note-preview {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px dashed var(--divider-color);
+            color: var(--text-main);
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: left;
+            word-break: break-word;
+            unicode-bidi: plaintext;
+        }
+
+        .note-send-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .note-input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 50px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 16px;
+            outline: none;
+            unicode-bidi: plaintext;
+            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .note-input::placeholder {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .note-input:focus {
+            box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light), 0 0 0 2px rgba(56, 189, 248, 0.35);
+        }
+
+        .send-note-btn {
+            padding: 12px 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .note-status {
+            min-height: 20px;
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-solid);
+            transition: opacity 0.25s ease;
+        }
+
+        #sendingStatus {
+            display: none;
+            font-size: 14px;
+            color: var(--accent-solid);
+            margin-top: 12px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heartsContainer"></div>
+
+    <div class="card-container" id="mainCard">
+        <h2 id="questionText">ပြန် 12 ကြမလား ?</h2>
+        <div class="gif-container"><img id="statusGif" src="https://media.tenor.com/rwZ1KmV8ZAoAAAAi/bubu-dudu-sseeyall.gif" alt="Cute animated sticker"></div>
+
+        <div id="warningContainer" class="warning-text"></div>
+
+        <div class="btn-group" id="btnGroup">
+            <button id="yesBtn" class="primary-btn">Yes</button>
+            <button id="noBtn" class="secondary-btn">No</button>
+        </div>
+        <div id="sendingStatus">အဖြေများကို ပို့ပေးနေပါသည်... 💌</div>
+    </div>
+
+    <div class="card-container" id="successScreen" style="display: none;">
+        <div id="captureArea">
+            <h3 class="success-title">💙 Our Love Agreement</h3>
+            <div id="summaryList"></div>
+            <div id="savedNotePreview" class="saved-note-preview"></div>
+        </div>
+
+        <div class="note-send-row">
+            <input type="text" id="loveNoteInput" class="note-input" placeholder="ပြောချင်တာလေး ရေးခဲ့ပါ... 💌" maxlength="250">
+            <button id="sendNoteBtn" class="primary-btn send-note-btn">Sent 💌</button>
+        </div>
+        <div id="noteStatus" class="note-status"></div>
+
+    </div>
+
+    <script>
+        const ADMIN_EMAIL = "";
+        const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${ADMIN_EMAIL}`;
+
+        const steps = [
+            { question: "ပြန် 12 ကြမလား ?", yes: "Yes", no: "No", gif: "https://media.tenor.com/rwZ1KmV8ZAoAAAAi/bubu-dudu-sseeyall.gif", type: "shrink" },
+            { question: "သတိရနေခဲ့တာ သိလား.. ", yes: "တူတူပဲ", no: "မရတော့ပါဘူး", gif: "https://media.tenor.com/ylPEHnS2vRsAAAAi/tkthao219-bubududu.gif", type: "run" },
+            { question: "ချစ်သေးတယ်မလား ?", yes: "ချစ်တယ်", no: "မချစ်တော့ဘူး", gif: "https://media.tenor.com/Ye5xUuFobE4AAAAi/sseeyall-bubu-dudu.gif", type: "fade" },
+            { question: "ပြန်လာမယ်မလား", yes: "အင်း", no: "တော်ပြီ", gif: "https://media.tenor.com/yVORhJ_dYNQAAAAi/bubu-dudu-sseeyall.gif", type: "fullscreen" },
+            { question: "ဒါဆို ပြန်ချစ်ကြမယ်နော်", yes: "Yes", no: "Nope", gif: "https://media.tenor.com/Zrr4L_Wd4JkAAAAi/bubu-rub-bubu-love-dudu.gif", type: "magnet" }
+        ];
+
+        const warningMessages = [
+            "⚠️ ထပ်စဉ်းစားပါဦး 🥺",
+            "⚠️ မငြင်းပါနဲ့နော်... 💔",
+            "⚠️ ဒီလိုတော့ မလုပ်ပါနဲ့... 🥺",
+            "⚠️ ပြန်စဉ်းစားပေးပါနော်! 💙",
+            "⚠️ နှိပ်လို့မရဘူးနော်! 😜",
+            "⚠️ သေချာလို့လား? 💔"
+        ];
+
+        let currentStep = 0;
+        let yesScale = 1;
+        let noScale = 1;
+        let userAnswers = [];
+        let noClickCounts = steps.map(() => 0);
+        let warningTimer;
+        let audioCtx = null;
+
+        const btnGroup = document.getElementById('btnGroup');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const loveNoteInput = document.getElementById('loveNoteInput');
+        const sendNoteBtn = document.getElementById('sendNoteBtn');
+        const savedNotePreview = document.getElementById('savedNotePreview');
+        const noteStatus = document.getElementById('noteStatus');
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                    audioCtx = new AudioCtx();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, startTime, duration, type = 'sine', peakGain = 0.12) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gain.gain.setValueAtTime(0.001, startTime);
+            gain.gain.exponentialRampToValueAtTime(peakGain, startTime + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.02);
+        }
+
+        function playClickSound(kind = 'click') {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            if (kind === 'yes') {
+                playTone(523.25, now, 0.11, 'triangle', 0.13);
+                playTone(659.25, now + 0.07, 0.14, 'sine', 0.12);
+            } else if (kind === 'no') {
+                playTone(392.00, now, 0.08, 'sine', 0.10);
+                playTone(293.66, now + 0.06, 0.11, 'sine', 0.09);
+            } else if (kind === 'send') {
+                playTone(523.25, now, 0.09, 'triangle', 0.12);
+                playTone(659.25, now + 0.07, 0.09, 'triangle', 0.12);
+                playTone(783.99, now + 0.14, 0.18, 'sine', 0.13);
+            } else {
+                playTone(587.33, now, 0.09, 'sine', 0.10);
+            }
+        }
+
+        function getMyanmarTime() {
+            return new Date().toLocaleString('en-GB', {
+                timeZone: 'Asia/Yangon',
+                year: 'numeric',
+                month: 'short',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            }) + ' (MMT)';
+        }
+
+        function notifyParent(stepKey, value) {
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({
+                        type: 'CRUSH_ANSWER',
+                        stepKey: stepKey,
+                        answer: value,
+                        allowMultiple: true,
+                        timestamp: getMyanmarTime()
+                    }, '*');
+                }
+            } catch (err) {
+                console.error('postMessage skipped:', err);
+            }
+        }
+
+        function showRandomWarning() {
+            const container = document.getElementById('warningContainer');
+            const randomText = warningMessages[Math.floor(Math.random() * warningMessages.length)];
+            container.innerText = randomText;
+            container.style.opacity = '1';
+
+            if (warningTimer) clearTimeout(warningTimer);
+            warningTimer = setTimeout(() => {
+                container.style.opacity = '0';
+            }, 1800);
+        }
+
+        function resetButtonParents() {
+            if (yesBtn.parentElement !== btnGroup) {
+                btnGroup.insertBefore(yesBtn, btnGroup.firstChild);
+            }
+            if (noBtn.parentElement !== btnGroup) {
+                btnGroup.appendChild(noBtn);
+            }
+        }
+
+        function handleInteraction(isYes) {
+            playClickSound('yes');
+            nextStep(isYes);
+        }
+
+        function nextStep(isYes) {
+            yesBtn.classList.remove('fullscreen-active');
+            resetButtonParents();
+
+            const chosenText = isYes ? steps[currentStep].yes : steps[currentStep].no;
+            userAnswers.push({
+                q: steps[currentStep].question,
+                a: chosenText,
+                noClicks: noClickCounts[currentStep]
+            });
+
+            notifyParent(`step_${currentStep + 1}`, chosenText);
+
+            currentStep++;
+            if (currentStep < steps.length) {
+                updateCard();
+            } else {
+                sendAnswersToGmail();
+            }
+        }
+
+        function handleNoClick() {
+            playClickSound('no');
+            noClickCounts[currentStep] += 1;
+            showRandomWarning();
+            const step = steps[currentStep];
+
+            if (step.type === "shrink") {
+                yesScale += 0.3;
+                yesBtn.style.transform = `scale(${yesScale})`;
+                noScale = Math.max(0.3, noScale - 0.2);
+                noBtn.style.transform = `scale(${noScale})`;
+            } else if (step.type === "fade") {
+                noBtn.style.opacity = '0';
+                noBtn.style.pointerEvents = 'none';
+            } else if (step.type === "fullscreen") {
+                if (yesBtn.parentElement !== document.body) {
+                    document.body.appendChild(yesBtn);
+                }
+                yesBtn.classList.add('fullscreen-active');
+            } else if (step.type === "magnet") {
+                noBtn.style.opacity = '0';
+                noBtn.style.pointerEvents = 'none';
+                yesBtn.style.transform = 'scale(1.5)';
+                setTimeout(() => nextStep(true), 300);
+            }
+        }
+
+        function dodgeButton(e) {
+            if (e) e.preventDefault();
+            playClickSound('no');
+            noClickCounts[currentStep] += 1;
+            showRandomWarning();
+
+            if (noBtn.parentElement !== document.body) {
+                document.body.appendChild(noBtn);
+            }
+            noBtn.style.position = 'fixed';
+            noBtn.style.zIndex = '1000';
+
+            const padding = 20;
+            const maxX = Math.max(padding, window.innerWidth - noBtn.offsetWidth - padding);
+            const maxY = Math.max(padding, window.innerHeight - noBtn.offsetHeight - padding);
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
+
+        yesBtn.addEventListener('click', () => handleInteraction(true));
+
+        noBtn.addEventListener('click', (e) => {
+            if (steps[currentStep].type === "run") {
+                dodgeButton(e);
+            } else {
+                handleNoClick();
+            }
+        });
+
+        function updateCard() {
+            const s = steps[currentStep];
+            resetButtonParents();
+
+            const warningContainer = document.getElementById('warningContainer');
+            warningContainer.style.opacity = '0';
+            warningContainer.innerText = '';
+
+            document.getElementById('questionText').innerText = s.question;
+            yesBtn.innerText = s.yes;
+            noBtn.innerText = s.no;
+            document.getElementById('statusGif').src = s.gif;
+
+            yesScale = 1;
+            noScale = 1;
+            yesBtn.style.transform = "scale(1)";
+            noBtn.style.transform = "scale(1)";
+            noBtn.style.opacity = "1";
+            noBtn.style.pointerEvents = "auto";
+            noBtn.style.position = 'static';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+
+            noBtn.onmouseover = null;
+            noBtn.ontouchstart = null;
+
+            if (s.type === "run") {
+                noBtn.onmouseover = dodgeButton;
+                noBtn.ontouchstart = dodgeButton;
+            }
+        }
+
+        async function sendPayloadToGmail(extraNote = "") {
+            const payload = {
+                _subject: extraNote ? "💌 Ex Lover Card + Love Note" : "💙 Ex Lover Card Answers",
+                _template: "table",
+                _captcha: "false",
+                "အချိန် (Myanmar Time)": getMyanmarTime()
+            };
+
+            userAnswers.forEach((item, index) => {
+                payload[`မေးခွန်း ${index + 1}: ${item.q}`] = `${item.a} (No နှိပ်ကြိမ်: ${item.noClicks})`;
+            });
+
+            if (extraNote) {
+                payload["ပေးပို့လိုက်သော စာတို"] = extraNote;
+            }
+
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 6000) : null;
+
+            try {
+                const res = await fetch(FORMSUBMIT_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload),
+                    signal: controller ? controller.signal : undefined
+                });
+                if (timeoutId) clearTimeout(timeoutId);
+                return res.ok;
+            } catch (error) {
+                if (timeoutId) clearTimeout(timeoutId);
+                console.error("Error sending to Gmail:", error);
+                return false;
+            }
+        }
+
+        function sendAnswersToGmail() {
+            sendPayloadToGmail("");
+            showResult();
+        }
+
+        function showResult() {
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('successScreen').style.display = 'block';
+            document.getElementById('summaryList').innerHTML = userAnswers.map((item, i) => `
+                <div class="result-item">
+                    <span>${i + 1}. ${item.q}</span>
+                    <span class="result-answer">${item.a}</span>
+                </div>
+            `).join('');
+        }
+
+        loveNoteInput.addEventListener('input', () => {
+            const text = loveNoteInput.value.trim();
+            if (text) {
+                savedNotePreview.style.display = 'block';
+                savedNotePreview.textContent = `💌 "${text}"`;
+            } else {
+                savedNotePreview.style.display = 'none';
+                savedNotePreview.textContent = '';
+            }
+        });
+
+        async function handleSendNote() {
+            const text = loveNoteInput.value.trim();
+            if (!text) {
+                playClickSound('no');
+                noteStatus.style.color = '#e11d48';
+                noteStatus.textContent = 'စာလေးအရင် ရေးပေးပါဦး 🥺';
+                loveNoteInput.focus();
+                return;
+            }
+
+            playClickSound('send');
+            sendNoteBtn.disabled = true;
+            sendNoteBtn.textContent = 'ပို့နေသည်...';
+            noteStatus.style.color = '#2563eb';
+            noteStatus.textContent = 'Gmail ထဲသို့ ပို့ပေးနေပါသည်... 💌';
+
+            notifyParent('love_note', text);
+            const ok = await sendPayloadToGmail(text);
+
+            sendNoteBtn.disabled = false;
+            if (ok) {
+                sendNoteBtn.textContent = 'Sent 💙';
+                noteStatus.style.color = '#16a34a';
+                noteStatus.textContent = 'စာလေးကို Gmail ထဲသို့ ပို့ပြီးပါပြီ! 💌';
+            } else {
+                sendNoteBtn.textContent = 'Sent 💌';
+                noteStatus.style.color = '#e11d48';
+                noteStatus.textContent = 'ပို့ရာတွင် အခက်အခဲရှိနေပါသည် — ထပ်စမ်းကြည့်ပါ။';
+            }
+        }
+
+        sendNoteBtn.addEventListener('click', handleSendNote);
+        loveNoteInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSendNote();
+            }
+        });
+
+        setInterval(() => {
+            const h = document.createElement('div');
+            h.className = 'bg-heart';
+            h.innerHTML = Math.random() > 0.4 ? '🩵' : '✨';
+            h.style.left = Math.random() * 100 + 'vw';
+            document.getElementById('heartsContainer').appendChild(h);
+            setTimeout(() => h.remove(), 7000);
+        }, 750);
+    </script>
+</body>
+</html>
